@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Vitaralix — wellness tips, consultations and support. Get in touch with our team.">
+  <link rel="icon" href="images/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <title>Vitaralix - Wellness Redefined | Contact</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="d-flex justify-content-between align-items-center px-4 py-3 shadow" role="banner">
+    <div class="logo-container d-flex align-items-center">
+      <img src="images/favicon.png" alt="Vitaralix Logo" class="logo me-2">
+      <h1 class="m-0 text-white">Vitaralix</h1>
+    </div>
+
+    <button class="menu-icon d-md-none" id="menu-button" aria-label="Toggle menu" aria-expanded="false">☰</button>
+
+    <nav class="navbar" id="main-nav" role="navigation" aria-label="Main navigation">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="contact.html" class="nav-link active" aria-current="page">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- CONTACT HERO -->
+    <section class="hero text-center text-white">
+      <img src="images/contact.jpg" alt="Contact Us" class="hero-img">
+      <div class="hero-text">
+        <h2>Contact Us</h2>
+        <p>We'd love to hear from you! Reach out with any questions, feedback, or collaboration ideas.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <section class="container my-5 text-center">
+      <h3>Get in Touch</h3>
+      <p class="mb-4">Have a question or suggestion? Fill out the form below, and we'll get back to you soon.</p>
+
+      <form id="contact-form" action="#" method="post" novalidate>
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input class="form-control" type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input class="form-control" type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea class="form-control" name="message" id="message" rows="5" required></textarea>
+        </div>
+
+        <button class="btn btn-teal" type="submit">Send Message</button>
+        <p id="form-status" class="form-status mt-3" aria-live="polite"></p>
+      </form>
+
+      <div class="contact-links text-center mt-4 contact-info">
+        <p>📧 <strong>Email:</strong> <a href="mailto:vitaralix@gmail.com">vitaralix@gmail.com</a></p>
+        <p>📞 <strong>Phone:</strong> <a href="tel:+256705723209">+256 705 723209</a></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <h3>Vitaralix</h3>
+      <p>Promoting balance, wellbeing, and healthy living for all</p>
+      <div class="socials">
+        <a href="#"><img src="images/facebook.png" alt="Facebook"></a>
+        <a href="#"><img src="images/instagram.png" alt="Instagram"></a>
+        <a href="#"><img src="images/twitter.png" alt="Twitter"></a>
+        <a href="#"><img src="images/whatsapp.png" alt="Whatsapp"></a>
+      </div>
+    </div>
+    <p class="footer-bottom">&copy; <span id="year"></span> Vitaralix | Designed by Swabrah</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // menu toggle
+    (function () {
+      const menuBtn = document.getElementById('menu-button');
+      const nav = document.getElementById('main-nav');
+      if (menuBtn && nav) {
+        menuBtn.addEventListener('click', () => {
+          const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', String(!expanded));
+          nav.classList.toggle('open');
+        });
+      }
+    })();
+
+    // simple form feedback (demo)
+    (function () {
+      const form = document.getElementById('contact-form');
+      const status = document.getElementById('form-status');
+      if (!form || !status) return;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        status.textContent = 'Thanks — your message was sent.';
+        status.classList.add('success');
+        form.reset();
+      });
+    })();
+
+    // set dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
